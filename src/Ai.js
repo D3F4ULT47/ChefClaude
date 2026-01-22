@@ -23,7 +23,7 @@ export async function getRecipeFromMistral(ingredientsArr) {
           content: `I have ${ingredientsString}. Please give me a recipe I can make.`,
         },
       ],
-      max_tokens: 256,
+      max_tokens: 1024,
     });
 
     return response.choices[0].message.content;
