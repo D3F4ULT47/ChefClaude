@@ -50,7 +50,7 @@ export default function IngreList(props){
             padding: '8px 16px',
             backgroundColor: '#f0f0f0',
             color: '#333',
-            color: 'white',
+            color: 'grey',
             borderRadius: '20px',
             fontSize: '14px',
             fontWeight: 500,
