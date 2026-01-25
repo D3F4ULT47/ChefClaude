@@ -16,7 +16,7 @@ export default function Input({ onAdd, Display, mode = 'chef', onSubmit }) {
     setInput(''); 
   };
 
-  const handleKeyPress = (e) => {
+  const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleClick();
@@ -46,7 +46,7 @@ export default function Input({ onAdd, Display, mode = 'chef', onSubmit }) {
             placeholder={placeholders[mode]}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyPress={handleKeyPress}
+            onKeyDown={handleKeyDown}
             style={{
               height: 50,
               borderRadius: 12,
@@ -60,8 +60,16 @@ export default function Input({ onAdd, Display, mode = 'chef', onSubmit }) {
               transition: "border-color 0.3s",
               outline: "none"
             }}
-            onFocus={(e) => e.target.style.borderColor = "#4a4a4a"}
-            onBlur={(e) => e.target.style.borderColor = "#e0e0e0"}
+            onFocus={(e) => {
+              if (e.target) {
+                e.target.style.borderColor = "#4a4a4a";
+              }
+            }}
+            onBlur={(e) => {
+              if (e.target) {
+                e.target.style.borderColor = "#e0e0e0";
+              }
+            }}
           />
           <Tag
             backgroundColor="#4a4a4a"
@@ -79,7 +87,7 @@ export default function Input({ onAdd, Display, mode = 'chef', onSubmit }) {
             placeholder={placeholders[mode]}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyPress={handleKeyPress}
+            onKeyDown={handleKeyDown}
             style={{
               width: "100%",
               minHeight: 120,
@@ -94,9 +102,15 @@ export default function Input({ onAdd, Display, mode = 'chef', onSubmit }) {
               lineHeight: "1.6"
             }}
             onFocus={(e) => {
-              e.target.style.borderColor = "#4a4a4a";
+              if (e.target) {
+                e.target.style.borderColor = "#4a4a4a";
+              }
             }}
-            onBlur={(e) => e.target.style.borderColor = "#e0e0e0"}
+            onBlur={(e) => {
+              if (e.target) {
+                e.target.style.borderColor = "#e0e0e0";
+              }
+            }}
           />
           <div style={{ marginTop: "12px", display: "flex", justifyContent: "flex-end" }}>
             <Tag

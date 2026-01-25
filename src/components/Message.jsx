@@ -26,16 +26,29 @@ export default function Message({ type, content, mode, loading = false }) {
   const modeData = MODES[mode] || MODES.general;
   
   if (type === 'user') {
+    let displayContent = '';
+    if (mode === 'chef') {
+      if (Array.isArray(content)) {
+        displayContent = content.join(', ');
+      } else if (typeof content === 'string') {
+        displayContent = content;
+      } else {
+        displayContent = String(content || '');
+      }
+    } else {
+      displayContent = typeof content === 'string' ? content : String(content || '');
+    }
+    
     return (
       <div className="message user-message">
         <div className="message-content">
           <div className="message-text">
             {mode === 'chef' ? (
               <div>
-                <strong>Ingredients:</strong> {Array.isArray(content) ? content.join(', ') : content}
+                <strong>Ingredients:</strong> {displayContent}
               </div>
             ) : (
-              <div>{content}</div>
+              <div>{displayContent}</div>
             )}
           </div>
         </div>
@@ -47,6 +60,10 @@ export default function Message({ type, content, mode, loading = false }) {
     const renderContent = () => {
       if (loading) {
         return <LoadingIndicator />;
+      }
+      
+      if (!content || typeof content !== 'string') {
+        return <div className="message-text response-text">No response available.</div>;
       }
       
       const lines = content.split('\n');

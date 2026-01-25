@@ -44,21 +44,23 @@ export default function IngreList(props){
         flexWrap: 'wrap',
         gap: '8px'
       }}>
-        {props.Array.map((ingredient, index) => (
-          <li key={index} style={{
-            fontFamily: "Poppins",
-            padding: '8px 16px',
-            backgroundColor: '#f0f0f0',
-            color: '#333',
-            color: 'grey',
-            borderRadius: '20px',
-            fontSize: '14px',
-            fontWeight: 500,
-            display: 'inline-block'
-          }}>
-            {ingredient}
-          </li>
-        ))}
+        {props.Array.map((ingredient, index) => {
+          const ingredientText = typeof ingredient === 'string' ? ingredient : String(ingredient || '');
+          return (
+            <li key={index} style={{
+              fontFamily: "Poppins",
+              padding: '8px 16px',
+              backgroundColor: '#f0f0f0',
+              color: '#666',
+              borderRadius: '20px',
+              fontSize: '14px',
+              fontWeight: 500,
+              display: 'inline-block'
+            }}>
+              {ingredientText}
+            </li>
+          );
+        })}
       </ul>
     </div>
     )}

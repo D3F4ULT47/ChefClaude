@@ -42,14 +42,19 @@ export default function Home() {
       input = query;
     }
 
-    // Add user message
+    // Ensure input is valid
+    if (!input || (Array.isArray(input) && input.length === 0) || (typeof input === 'string' && input.trim() === '')) {
+      return;
+    }
+
+    // Add user message - ensure content is always serializable
     const userMessage = {
       type: 'user',
-      content: input,
+      content: Array.isArray(input) ? input : (typeof input === 'string' ? input : String(input)),
       mode: mode
     };
     setMessages(prev => [...prev, userMessage]);
-    setCurrentPrompt(input);
+    setCurrentPrompt(Array.isArray(input) ? input : (typeof input === 'string' ? input : String(input)));
     setLoading(true);
 
     // Scroll to bottom
@@ -60,10 +65,13 @@ export default function Home() {
     try {
       const responseMarkdown = await getResponseFromAI(mode, input);
       
+      // Ensure response is a string
+      const responseText = typeof responseMarkdown === 'string' ? responseMarkdown : String(responseMarkdown || 'No response received.');
+      
       // Add assistant response
       setMessages(prev => [...prev, {
         type: 'assistant',
-        content: responseMarkdown,
+        content: responseText,
         mode: mode
       }]);
     } catch (error) {
@@ -120,7 +128,7 @@ export default function Home() {
                   backgroundColor="#4a4a4a"
                   width="150px"
                   text={loading ? "Generating..." : "Get Recipe"}
-                  onClick={getResponse}
+                  onClick={() => getResponse()}
                 />
               </div>
             )}
