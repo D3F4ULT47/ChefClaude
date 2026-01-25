@@ -15,9 +15,6 @@ export default function ModeSwitcher({ currentMode, onModeChange }) {
           key={modeKey}
           className={`mode-button ${currentMode === modeKey ? 'active' : ''}`}
           onClick={() => onModeChange(modeKey)}
-          style={{
-            '--mode-color': modeData.color
-          }}
         >
           <span className="mode-icon">{modeData.icon}</span>
           <span className="mode-name">{modeData.name}</span>

@@ -60,11 +60,11 @@ export default function Input({ onAdd, Display, mode = 'chef', onSubmit }) {
               transition: "border-color 0.3s",
               outline: "none"
             }}
-            onFocus={(e) => e.target.style.borderColor = "#F33B3B"}
+            onFocus={(e) => e.target.style.borderColor = "#4a4a4a"}
             onBlur={(e) => e.target.style.borderColor = "#e0e0e0"}
           />
           <Tag
-            backgroundColor="#F33B3B"
+            backgroundColor="#4a4a4a"
             width="180px"
             text="Add ingredient"
             onClick={handleClick}
@@ -94,14 +94,13 @@ export default function Input({ onAdd, Display, mode = 'chef', onSubmit }) {
               lineHeight: "1.6"
             }}
             onFocus={(e) => {
-              const modeColors = { study: "#4A90E2", general: "#50C878", code: "#9B59B6" };
-              e.target.style.borderColor = modeColors[mode] || "#50C878";
+              e.target.style.borderColor = "#4a4a4a";
             }}
             onBlur={(e) => e.target.style.borderColor = "#e0e0e0"}
           />
           <div style={{ marginTop: "12px", display: "flex", justifyContent: "flex-end" }}>
             <Tag
-              backgroundColor={mode === 'study' ? "#4A90E2" : mode === 'code' ? "#9B59B6" : "#50C878"}
+              backgroundColor="#4a4a4a"
               width="150px"
               text={onSubmit ? "Submit Query" : "Set Query"}
               onClick={handleClick}

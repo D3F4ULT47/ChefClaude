@@ -9,14 +9,14 @@ export default function Header({ currentMode = 'chef' }){
 <header className="header">
   <nav className='Navbar' style={{
     backgroundColor: "white",
-    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
-    borderBottom: `3px solid ${modeData.color}`
+    boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
+    borderBottom: "1px solid #e5e5e5"
   }}>
     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-      <span className="mode-header-icon" style={{ fontSize: '40px' }}>{modeData.icon}</span>
+      <span className="mode-header-icon" style={{ fontSize: '32px' }}>{modeData.icon}</span>
       <span className='Text' style={{
-        color: modeData.color,
-        fontSize: 32,
+        color: '#333',
+        fontSize: 24,
         fontFamily: "Poppins",
         fontWeight: 600
       }}>{modeData.name}</span>

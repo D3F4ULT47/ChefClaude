@@ -25,7 +25,7 @@ export default function IngreList(props){
       margin: '30px auto',
       maxWidth: '800px',
       boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-      border: '2px solid #F33B3B'
+      border: '1px solid #e5e5e5'
     }}>
       <h2 style={{
         margin: '0 0 16px 0',
@@ -48,7 +48,8 @@ export default function IngreList(props){
           <li key={index} style={{
             fontFamily: "Poppins",
             padding: '8px 16px',
-            backgroundColor: '#F33B3B',
+            backgroundColor: '#f0f0f0',
+            color: '#333',
             color: 'white',
             borderRadius: '20px',
             fontSize: '14px',
